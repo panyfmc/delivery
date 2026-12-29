@@ -3,7 +3,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
-public class Cliente {
+public class Cliente extends Id {
     private String nomeCompleto;
     private LocalDate dataNascimento;
     private String email;
@@ -15,7 +15,7 @@ public class Cliente {
     public void setEndereco(Endereco endereco) {
         enderecos.add(endereco);
     }
-    
+
     public String getDataNascimento() {
         return dataNascimento.format(FORMATO_DATA);
     }
@@ -27,6 +27,7 @@ public class Cliente {
         this.genero = genero;
         this.cpf = cpf;
         this.enderecos = new ArrayList<>();
+        super("client");
     }
 
 }

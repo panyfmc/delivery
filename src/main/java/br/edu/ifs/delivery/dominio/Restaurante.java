@@ -1,7 +1,8 @@
 package main.java.br.edu.ifs.delivery.dominio;
 import java.util.ArrayList;
+import java.util.UUID;
 
-public class Restaurante {
+public class Restaurante extends Id {
     private String nome;
     private double valorEntrega;
     private ArrayList<Cardapio> cardapioRestaurante;
@@ -13,5 +14,6 @@ public class Restaurante {
         this.nome = nome;
         this.valorEntrega = valorEntrega;
         this.cardapioRestaurante = new ArrayList<>();
+        super("rest");
     }
 }
