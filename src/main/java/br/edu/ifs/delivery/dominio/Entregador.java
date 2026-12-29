@@ -6,6 +6,7 @@ public class Entregador extends Id {
     private String cnh;
     private String placaVeiculo;
     private Veiculo tipoVeiculo;
+    private boolean disponivel;
 
     public Entregador(String nome, Genero genero, String cnh, String placaVeiculo, Veiculo tipoVeiculo) {
         this.nome = nome;
@@ -14,5 +15,13 @@ public class Entregador extends Id {
         this.placaVeiculo = placaVeiculo;
         this.tipoVeiculo = tipoVeiculo;
         super("entreg");
+        this.disponivel = true;
+    }
+
+    public void alterarDisponivel(boolean disponivel) {
+        this.disponivel = disponivel;
+    }
+    public boolean isDisponivel() {
+        return disponivel;
     }
 }
