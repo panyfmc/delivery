@@ -14,6 +14,6 @@ public class Restaurante extends Id {
         this.nome = nome;
         this.valorEntrega = valorEntrega;
         this.cardapioRestaurante = new ArrayList<>();
-        super("rest");
+        super("restau");
     }
 }
