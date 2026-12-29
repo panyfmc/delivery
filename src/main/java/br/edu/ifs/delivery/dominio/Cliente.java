@@ -5,12 +5,29 @@ import java.util.ArrayList;
 
 public class Cliente {
     private String nomeCompleto;
-    private String dataNascimento;
+    private LocalDate dataNascimento;
     private String email;
     private Genero genero;
     private String cpf;
-    ArrayList<Endereco> enderecos;
-    DateTimeFormatter nascimentoFormatado = DateTimeFormatter.ofPattern(dataNascimento);
+    private ArrayList<Endereco> enderecos;
+    private static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+    public void setEndereco(Endereco endereco) {
+        enderecos.add(endereco);
+    }
     
+    public String getDataNascimento() {
+        return dataNascimento.format(FORMATO_DATA);
+    }
+
+    public Cliente(String nomeCompleto, LocalDate dataNascimento, String email, Genero genero, String cpf) {
+        this.nomeCompleto = nomeCompleto;
+        this.dataNascimento = dataNascimento;
+        this.email = email;
+        this.genero = genero;
+        this.cpf = cpf;
+        this.enderecos = new ArrayList<>();
+    }
+
 }
 
