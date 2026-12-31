@@ -21,8 +21,14 @@ public class Cupom {
         return quantidadeUsada < limiteUsos;
     }
 
-    public void registrarUsoCupom() {
+    public boolean clienteUsouCupom(Cliente cliente) {
+        return clientesQueUsaram.contains(cliente); 
+    }
+
+    public void registrarUsoCupom(Cliente cliente) {
         if(!possuiUsosDisponiveis()) throw new IllegalStateException("Cupom esgotado");
+        if(clienteUsouCupom(cliente)) throw new IllegalStateException("Cupom ja utilizado");
+        clientesQueUsaram.add(cliente);
         quantidadeUsada++;
     }
 }
